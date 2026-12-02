@@ -1,0 +1,8 @@
+import Link from "next/link";
+const links = [{ href: "/sources", label: "Our sources" }, { href: "/partners", label: "Partners" }, { href: "/safety", label: "Safety" }, { href: "/privacy", label: "Privacy" }, { href: "/terms", label: "Terms" }] as const;
+export function SiteFooter() {
+  return <footer className="border-t border-border bg-background"><div className="mx-auto grid w-full max-w-7xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1fr_auto] lg:px-12">
+    <div className="max-w-xl"><Link href="/" className="rounded-sm text-sm font-semibold text-foreground outline-none hover:text-primary focus-visible:ring-2 focus-visible:ring-ring">Open Break Surf</Link><p className="mt-3 text-sm leading-6 text-muted-foreground">Virginia Beach surf forecasts built from open public data. Weather data by Open-Meteo.com, licensed under CC BY 4.0.</p><p className="mt-3 text-xs leading-5 text-muted-foreground">Forecasts and scores are guidance, not guarantees. Read the <Link href="/safety" className="font-semibold text-primary underline underline-offset-4">safety disclaimer</Link> before paddling out.</p></div>
+    <div className="md:text-right"><nav aria-label="Footer navigation" className="flex max-w-md flex-wrap gap-x-5 gap-y-3 md:justify-end">{links.map((item) => <Link key={item.href} href={item.href} className="rounded-sm text-sm font-medium text-muted-foreground outline-none hover:text-primary focus-visible:ring-2 focus-visible:ring-ring">{item.label}</Link>)}</nav><Link href="/partners#support" className="mt-6 inline-flex text-sm font-semibold text-primary underline underline-offset-4">Support the project</Link></div>
+  </div></footer>;
+}

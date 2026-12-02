@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Open Break Surf, Virginia Beach">
+  <defs>
+    <path id="arcTop" d="M 76 256 A 180 180 0 0 1 436 256" fill="none"/>
+    <path id="arcBottom" d="M 96 256 A 160 160 0 0 0 416 256" fill="none"/>
+  </defs>
+
+  <!-- outer badge ring -->
+  <circle cx="256" cy="256" r="132" fill="none" stroke="#5eead4" stroke-width="11"/>
+
+  <!-- wave: swell line rising into a curl, clipped to the ring -->
+  <clipPath id="ring">
+    <circle cx="256" cy="256" r="126"/>
+  </clipPath>
+  <g clip-path="url(#ring)" stroke="#5eead4" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- wave face and curl -->
+    <path d="M 118 258
+             C 170 252 196 216 218 190
+             C 238 166 258 152 282 152
+             C 314 152 336 172 336 196
+             C 336 214 322 226 306 226
+             C 294 226 286 218 286 208
+             C 286 200 292 194 300 194"/>
+    <!-- wave trough running right from the curl -->
+    <path d="M 300 258 C 330 258 356 258 400 258"/>
+    <!-- jetty rocks -->
+    <path d="M 150 318 L 186 288 L 214 302 L 232 280 L 268 298 L 292 288 L 316 306 L 338 300 L 362 318"/>
+    <!-- waterline base -->
+    <path d="M 118 318 L 394 318"/>
+  </g>
+
+  <!-- curved lettering -->
+  <text font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" letter-spacing="10" fill="#e8f1f4">
+    <textPath href="#arcTop" startOffset="50%" text-anchor="middle">OPEN BREAK SURF</textPath>
+  </text>
+  <text font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" letter-spacing="9" fill="#e8f1f4">
+    <textPath href="#arcBottom" startOffset="50%" text-anchor="middle">VIRGINIA BEACH</textPath>
+  </text>
+</svg>

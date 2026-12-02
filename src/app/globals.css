@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+/*
+ * Open Break design tokens - ONE navy ramp, ONE teal accent, dark-only v1.
+ * All UI color goes through these semantic tokens (house contrast rule ~7:1
+ * for secondary text is baked into the values); do not add raw hex in
+ * components - extend the ramp here instead.
+ */
+:root {
+  color-scheme: dark;
+
+  /* navy ramp */
+  --ob-navy-950: #071521;
+  --ob-navy-900: #0a1c2a;
+  --ob-navy-800: #0e2536;
+  --ob-navy-700: #1b3a4d;
+  --ob-navy-600: #2c5266;
+
+  /* single accent */
+  --ob-teal: #5eead4;
+  --ob-teal-strong: #2dd4bf;
+
+  /* text (secondary >= ~7:1 on navy-950/900) */
+  --ob-text: #e8f1f4;
+  --ob-text-secondary: #a9bfc7;
+  --ob-text-faint: #8fa6ae;
+
+  /* shadcn semantic tokens */
+  --background: var(--ob-navy-950);
+  --foreground: var(--ob-text);
+  --card: var(--ob-navy-900);
+  --card-foreground: var(--ob-text);
+  --popover: var(--ob-navy-900);
+  --popover-foreground: var(--ob-text);
+  --primary: var(--ob-teal);
+  --primary-foreground: #06231d;
+  --secondary: var(--ob-navy-800);
+  --secondary-foreground: var(--ob-text);
+  --muted: var(--ob-navy-800);
+  --muted-foreground: var(--ob-text-secondary);
+  --accent: var(--ob-navy-700);
+  --accent-foreground: var(--ob-text);
+  --destructive: #f87171;
+  --destructive-foreground: #2a0707;
+  --border: var(--ob-navy-700);
+  --input: var(--ob-navy-700);
+  --ring: var(--ob-teal);
+  --radius: 0.625rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
