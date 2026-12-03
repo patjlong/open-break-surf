@@ -1,5 +1,25 @@
 # Reflection
 
+## Why I built it
+
+I wanted a free forecast for the Virginia Beach breaks I surf, from 1st Street Jetty to Sandbridge. With a single score, I could never tell if a low number came from the swell, the wind, or a safety rule. Open Break Surf shows the swell, wind, and tide scores, names the public feeds behind them, and gives confidence its own number so a stale buoy reading is visible.
+
+## What went wrong and what I did
+
+My first build was a one-shot Next.js app that shipped broken. I retired it, tried Lovable, and then rebuilt the forecast as a standalone app so I could manage the deployment myself. Claude Code led the architecture and integration, and Codex built 11 work packages. Each package had to pass `npm run verify`, and the lead reran it in each worktree before merging.
+
+Those checks still missed defects. Two review rounds confirmed 9 and then 7 before launch. I had each reviewer start fresh with one thing to check and a rubric written beforehand. A skeptic tried to disprove each finding that could block launch. One confirmed bug permanently swallowed quiet-hours alerts by saving a deduplication key before delivery. The evaluator now waits without writing that key, and a regression test covers the change.
+
+I also tried local Llama 3.2 for alert copy. The build log records a batch of 100 candidates that read a good-surf alert as an evacuation warning. A fresh reviewer re-judged all 460 candidates in the larger set without using the model's self-scores. I kept local Llama for general prose and set the bar for templates and short interface copy at Sonnet tier or above.
+
+A critic of the earlier plan flagged the missing backtest and the risks of publishing AI-written safety advice automatically. I made the scorer cap results for active hazards according to skill level. A swim flag by itself leaves the score alone. Tests also caught an inverted angle calculation and showed that a weighted average could hide a flat or blown-out day. Stripe billing stays off pending a comparison of stored scores with logged surf sessions.
+
+## How I keep AI-written code honest
+
+As a business information systems student without a computer science degree or deep technical training, I plan how the forecast and session log fit together by reading the code and Postgres schemas and drawing diagrams in UML. AI assistants wrote most of the app, and I did not fully review it line by line.
+
+A script checked row-level security locally and passed all 25 checks. I entered the service-role key myself. The portfolio checkout records 92 Vitest tests, including scoring, alert, and feed-parser cases. The session comparison is still open, so I have a forecast I can inspect and an accuracy question I still need to answer.
+
 ## Skills applied
 
 - Next.js 16 App Router and React 19, with server components for the forecast and a small client surface for auth, settings, and the session recorder.
@@ -8,21 +28,3 @@
 - A pure scoring module (`src/lib/scope`) with a version stamp, no I/O, and Vitest cases for flat days, blown-out wind, missing tide data, and skill-gated hazard caps.
 - Tailwind CSS 4 for the marketing pages, the logged-in forecast, and the shop TV layout.
 - Recorded Open-Meteo, NDBC, CO-OPS, and NWS responses as parser fixtures, including a corrupted-payload case.
-
-## What I learned
-
-- A weighted average cannot say "this one thing ruins the session." Swell under 20 or wind under 25 now caps the total near that component, after the weights are applied.
-- On this beach a red swim flag often means high surf with swimmers out of the water. Treating the flag as a universal penalty would hide good surf from people who can handle it. The safety lane uses National Weather Service statements instead, and a cap can only lower the score.
-- Confidence has to stay separate from the 0-100 score. A stale buoy should read as "I am less sure," not as "the waves got worse."
-- Quiet hours taught me a dedupe bug. Writing the alert event while the user was in quiet hours left a key that blocked the same window later. The evaluator now waits without writing the row, and a test locks that in.
-- I first let page views call the weather APIs. That would have made every visitor a client of NOAA and Open-Meteo. Ingest is the only writer now. Pages read the cache and keep the last good payload when a source fails.
-
-## Real-world use and career relevance
-
-Swell Scope is a small version of a governed decision. The result carries an engine version, the component numbers, the weights actually used, a written reason when a cap applies, and a confidence score with its own reasons. That is the same shape I want when a model or a rules engine affects a person: you can see the inputs, the version, and why a safety rule overrode the average.
-
-The feed side is a data pipeline. Public sources arrive on different clocks, some fields go missing, and the product has to degrade without inventing a number. Provenance on each variable is how a reader checks the work.
-
-The security side is row level security. The browser holds the anon key. Session notes and voice memos stay on the owner. The service role is limited to ingest, alerts, and the billing webhook. That split is the same habit as keeping an automation identity out of user data.
-
-I directed the design and the controls. AI coding assistants, including Claude Code and Codex, helped implement and review the code.
