@@ -26,16 +26,6 @@ function quietAt(date: Date, timezone: string, settings: SettingsRow | undefined
     : hour >= settings.quiet_start || hour < settings.quiet_end;
 }
 
-function nextLocalHour(now: Date, timezone: string, targetHour: number, requireQuietEnd = false, settings?: SettingsRow): string {
-  const rounded = new Date(now);
-  rounded.setUTCMinutes(0, 0, 0);
-  for (let offset = 1; offset <= 49; offset += 1) {
-    const candidate = new Date(rounded.getTime() + offset * 60 * 60_000);
-    if (localParts(candidate, timezone).hour === targetHour && (!requireQuietEnd || !quietAt(candidate, timezone, settings))) return candidate.toISOString();
-  }
-  return new Date(now.getTime() + 24 * 60 * 60_000).toISOString();
-}
-
 function firstWindow(hourly: HourlyForecast[], now: Date, facingDeg: number, thresholds: ReturnType<typeof thresholdsFor>): MatchWindow | null {
   const cutoff = now.getTime() + 48 * 60 * 60_000;
   const candidates = hourly.filter((hour) => {

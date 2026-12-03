@@ -47,12 +47,24 @@ export function describeTide(tides: Tides | null, spot: SpotConfig, at: Date): s
 function windowPhrase(windows: ScoreWindow[]): string {
   if (windows.length === 0) return "";
   const w = windows[0];
-  const fmt = (iso: string) =>
+  const dayKey = (iso: string) =>
+    new Date(iso).toLocaleDateString("en-US", { timeZone: "America/New_York" });
+  const fmtTime = (iso: string) =>
     new Date(iso).toLocaleTimeString("en-US", {
       hour: "numeric",
       timeZone: "America/New_York",
     });
-  return ` Best window ${fmt(w.start)}-${fmt(w.end)} ET.`;
+  const fmtDateTime = (iso: string) =>
+    new Date(iso).toLocaleString("en-US", {
+      month: "short",
+      day: "numeric",
+      hour: "numeric",
+      timeZone: "America/New_York",
+    });
+  if (dayKey(w.start) !== dayKey(w.end)) {
+    return ` Best window ${fmtDateTime(w.start)}-${fmtDateTime(w.end)} ET.`;
+  }
+  return ` Best window ${fmtTime(w.start)}-${fmtTime(w.end)} ET.`;
 }
 
 export function buildExplanation(args: {

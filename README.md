@@ -87,7 +87,7 @@ Engine `scope-v1.0` returned:
 
 The same weather with a beginner and an active Rip Current Statement scores **35**. The cap reason is stored on the result: "Capped at 35 for your skill level - a Rip Current Statement is active, not because the waves are bad." The test asserts the cap is at most 35 and that the reason mentions skill level. I printed this run with the fixture builders from that test file.
 
-The fixture week is good at every hour, so the best window runs from `2026-07-12T12:00:00Z` through `2026-07-19T11:00:00Z` with average 98. The sentence only prints clock times, so that long window shows up as "8 AM-7 AM ET." Those are the Eastern Time labels for the start and end, a week apart.
+The fixture week is good at every hour, so the best window runs from `2026-07-12T12:00:00Z` through `2026-07-19T11:00:00Z` with average 98. Because the start and end fall on different Eastern Time dates, the explanation appends `Best window Jul 12, 8 AM-Jul 19, 7 AM ET.` (same-day windows print clock times only).
 
 ## Quickstart
 
@@ -121,9 +121,9 @@ To serve live conditions you need Docker and the Supabase CLI. Copy `.env.exampl
 npm test
 ```
 
-Vitest 4.1.10. On a clean run: 17 files, 91 tests passed, in 5.89s. That includes `tests/scope/engine.test.ts` and the parser tests against files in `tests/fixtures/`.
+Vitest 4.1.10: 17 files, 92 tests, including `tests/scope/engine.test.ts` and the parser tests against files in `tests/fixtures/`. Note: `tests/alerts/evaluate.test.ts` dynamically imports `@/lib/alerts/evaluate` inside test cases and can occasionally hit Vitest's 5s default timeout under heavy CPU load.
 
-`npm run test:e2e` is Playwright. I did not run it. The auth spec requires a local Supabase at `http://127.0.0.1:54321` and reads `.env.local`, which is not in this repo.
+Live ingest, auth flows, and the Playwright e2e suite (`npm run test:e2e`) were not run in this export. The auth spec requires a local Supabase at `http://127.0.0.1:54321` and reads `.env.local`, which is not in this repo.
 
 ## Project status and limitations
 

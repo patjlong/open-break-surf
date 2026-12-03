@@ -6,7 +6,7 @@ This version has breaking changes. APIs, conventions, and file structure may all
 
 # AGENTS.md - Open Break Surf
 
-Conventions for every coding agent (Codex CLI, Claude subagents) working in this repo. Read fully before touching code. The Next.js warning above is real: this repo is Next 16.2 - check `node_modules/next/dist/docs/` when an API differs from what you expect.
+Conventions for contributors and coding agents working in this repo. The Next.js warning above is real: this repo is Next 16.2 - check `node_modules/next/dist/docs/` when an API differs from what you expect.
 
 ## What this is
 
@@ -17,16 +17,16 @@ Stack: Next.js 16 (App Router) + TypeScript strict + Tailwind v4 + shadcn/ui + S
 ## Commands
 
 - `npm run dev` - dev server (do not leave running)
-- `npm run verify` - typecheck + lint + test + build. MUST pass before you declare any task done.
+- `npm run verify` - typecheck + lint + test + build. MUST pass before declaring work done.
 - `npm run test` - vitest run
 - `npm run typecheck` - tsc --noEmit
 - `npx supabase start` / `npx supabase db reset` - local Supabase (Docker)
 
 ## Hard rules (non-negotiable)
 
-1. **File ownership**: your task prompt lists the files/directories you own. Touch NOTHING outside them. Treat `supabase/migrations/**` and `src/lib/scope/**` as contracts: change them only together with their tests.
-2. **No new dependencies** unless your task prompt explicitly allows the specific package.
-3. **No em dashes** in any user-facing copy or docs. Plain hyphens or rewrite. (House rule.)
+1. **Schema and scoring contracts**: treat `supabase/migrations/**` and `src/lib/scope/**` as contracts and change them only together with their tests.
+2. **Minimal dependencies**: avoid adding new dependencies unless necessary and justified.
+3. **No em dashes** in any user-facing copy or docs. Plain hyphens or rewrite.
 4. **Contrast**: never light gray text on white; secondary text on light backgrounds at ~7:1 (#4a5560 or darker). Dark theme is the app default; the same ratio applies inverted.
 5. **Never fabricate data**: no invented surf stats, testimonials, or placeholder numbers that look real. Use obvious placeholders and flag them.
 6. **Provenance is a feature**: any component that renders a forecast variable must be able to show its source + fetched_at (from `bundle.provenance`). Do not strip provenance fields when mapping data.
@@ -45,9 +45,7 @@ Stack: Next.js 16 (App Router) + TypeScript strict + Tailwind v4 + shadcn/ui + S
 - Times: store UTC, render in spot timezone (`America/New_York`) via date-fns.
 - Tests colocated under `tests/`, fixtures in `tests/fixtures/` are recorded REAL API responses - never hand-edit them.
 
-## Definition of done (every task)
+## Definition of done
 
-1. Everything in your task's "Done when" list.
-2. `npm run verify` passes cleanly.
-3. No files changed outside your ownership list (`git status` to confirm).
-4. New logic has tests; parsers have contract tests against fixtures including a corrupted-input case.
+1. `npm run verify` passes cleanly.
+2. New logic has tests; parsers have contract tests against fixtures including a corrupted-input case.

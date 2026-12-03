@@ -300,6 +300,15 @@ describe("scope engine - windows and output contract", () => {
     expect(r.bestWindows[0].avgScore).toBeGreaterThanOrEqual(60);
   });
 
+  it("includes dates in the best-window sentence when start and end fall on different ET days", () => {
+    const multiDay = scoreSpot(bundle(), SPOT, ANON_USER, NOW);
+    expect(multiDay.explanation).toContain("Best window Jul 12, 8 AM-Jul 19, 7 AM ET.");
+
+    const sameDayHours = hours(4).map((item) => item);
+    const sameDay = scoreSpot(bundle({ hourly: sameDayHours }), SPOT, ANON_USER, NOW);
+    expect(sameDay.explanation).toContain("Best window 8 AM-11 AM ET.");
+  });
+
   it("stamps every result with the engine version and a nonempty explanation", () => {
     const r = scoreSpot(bundle(), SPOT, ANON_USER, NOW);
     expect(r.engineVersion).toBe("scope-v1.0");
