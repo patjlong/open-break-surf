@@ -24,6 +24,20 @@ I wanted a local forecast I could check. A single surf score is useless if you c
 
 I directed the design and the controls, including the rule that a swim flag by itself never changes the score. AI coding assistants (Claude Code and Codex) helped implement the code.
 
+## How I build with AI
+
+I do not build with a single coding assistant. I combine and orchestrate several, including Claude Code, Codex, Gemini through Antigravity, Grok, local Qwen models and other open source tools, because not every tool fits every project.
+
+Tools with a recorded role on Open Break Surf:
+
+- Claude Code (Claude Fable 5) led architecture, the Swell Scope engine, integration and worktree re-verification, while fresh Claude reviewers and skeptic agents checked two pre-launch review rounds.
+- Codex CLI (`gpt-5.6-sol`) built the 11 work packages with `npm run verify` checks.
+- Local Llama 3.2 drafted about 510 copy candidates for best-of-N selection, and fresh reviewers screened them.
+- Lovable made an earlier build that I later replaced, and OpenAI `gpt-image` (alongside Higgsfield and Gemini candidates) produced the Jetty Badge logo.
+- Supabase MCP applied the cloud schema, and vetted agent skills (`supabase`, `vitest`, `playwright`, `shadcn`, `nextjs-pwa`) supported the build.
+
+This portfolio copy was reviewed by Gemini through Antigravity and leak-screened by Claude Code, with me directing and approving.
+
 ## Architecture
 
 Pages never call Open-Meteo, NOAA, or the NWS. A cron tick fetches, the cache stores the payload, and the scorer is a pure function.
